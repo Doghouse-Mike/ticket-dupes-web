@@ -16,7 +16,9 @@ the data anywhere.
 
 Open `index.html` directly in a browser, or host the folder as a static site
 (e.g. GitHub Pages). Then drop in the export. Results show instantly; click
-**Download duplicates CSV** to save them.
+**Download duplicates CSV** for Ticket ID, Agent, Email and Note, or
+**Download with all columns** for the same rows with every column from the
+export and the Note added at the end.
 
 The export needs `Ticket ID` and `Email` columns. `Agent` is optional — if
 the export doesn't include it, the result won't either.

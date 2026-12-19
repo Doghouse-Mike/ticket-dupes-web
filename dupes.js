@@ -139,7 +139,7 @@ function findDupes(text) {
   const tickets = [];
   for (const r of table.slice(1)) {
     const email = (r[iE] || "").trim();
-    if (email) tickets.push({ id: (r[iT] || "").trim(), agent: hasAgent ? (r[iA] || "").trim() : "", email });
+    if (email) tickets.push({ id: (r[iT] || "").trim(), agent: hasAgent ? (r[iA] || "").trim() : "", email, raw: r });
   }
 
   // 1. fix domain typos
@@ -250,6 +250,8 @@ function findDupes(text) {
     typoCount: dupes.filter((t) => t.kind === "typo").length,
     aliasCount: dupes.filter((t) => t.kind === "alias").length,
     csv: toCSV(outRows),
+    // every original column, same rows and order, with the note added at the end
+    fullCsv: toCSV([[...header, header.includes("Note") ? "Duplicate Note" : "Note"], ...dupes.map((t) => [...t.raw, t.note])]),
   };
 }
 

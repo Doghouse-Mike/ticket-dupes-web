@@ -92,6 +92,9 @@
     cursor: pointer;
     margin-top: 18px;
   }
+  .downloads { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .downloads button { flex: 1 1 220px; margin-top: 0; }
+  button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
   .tablewrap { max-height: 60vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
   table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
   th, td { text-align: left; padding: 6px 10px; white-space: nowrap; }
@@ -133,7 +136,11 @@
     </div>
     <p class="note" id="scanned"></p>
     <p class="note warn" id="noAgent" hidden>This export has no Agent column, so the result won't either. Re-export with the Agent field to include it.</p>
-    <button id="download">Download duplicates CSV</button>
+    <div class="downloads" id="downloads">
+      <button id="download">Download duplicates CSV</button>
+      <button id="downloadFull" class="secondary">Download with all columns</button>
+    </div>
+    <p class="note" id="downloadNote">The first has Ticket ID, Agent, Email and Note. The second keeps every column from your export, with the Note added at the end.</p>
 
     <div id="tableBlock">
       <p class="note">Sorted by email, with each customer's tickets grouped together. Highlighted rows are typos, shown next to the address they match.</p>

@@ -40,7 +40,7 @@ async function handle(file) {
     return showError(err.message);
   }
   lastResult = result;
-  lastName = file.name.replace(/\.csv$/i, "") + "-duplicates.csv";
+  lastName = file.name.replace(/\.csv$/i, "") + "-duplicates";
   render(file.name, result);
 }
 
@@ -71,7 +71,8 @@ function render(name, r) {
   $("sTypos").textContent = r.typoCount;
   $("scanned").textContent = `Checked ${r.rowCount} tickets.`;
   $("noAgent").hidden = r.hasAgent;
-  $("download").hidden = r.dupes.length === 0;
+  $("downloads").hidden = r.dupes.length === 0;
+  $("downloadNote").hidden = r.dupes.length === 0;
   $("tableBlock").hidden = r.dupes.length === 0;
   if (r.dupes.length === 0) $("scanned").textContent += " No two tickets share an email.";
   if (r.aliasCount) $("scanned").textContent += ` ${r.aliasCount} more matched because gmail.com and googlemail.com are the same inbox.`;
@@ -96,15 +97,16 @@ function render(name, r) {
   $("results").hidden = false;
 }
 
-$("download").addEventListener("click", () => {
-  if (!lastResult) return;
+function save(text, name) {
   // BOM so Excel opens it as UTF-8 (agent names with accents etc.)
-  const blob = new Blob(["\ufeff" + lastResult.csv], { type: "text/csv;charset=utf-8" });
+  const blob = new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = lastName;
+  a.download = name;
   document.body.appendChild(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-});
+}
+$("download").addEventListener("click", () => lastResult && save(lastResult.csv, lastName + ".csv"));
+$("downloadFull").addEventListener("click", () => lastResult && save(lastResult.fullCsv, lastName + "-full.csv"));
